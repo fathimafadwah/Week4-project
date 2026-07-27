@@ -1,0 +1,58 @@
+@media screen and (max-width: 768px) {
+  .head-text {
+    width: 100%;
+  }
+  body {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+  .main-container {
+    width: 100%;
+  }
+  .updates-container {
+    width: 688px;
+  }
+  .card {
+    width: 186.67px;
+  }
+  .tasks-body {
+    grid-template-columns: repeat(2, 336px);
+    grid-template-rows: auto;
+  }
+  .modal {
+    padding-top: 328px;
+    padding-left: 150px;
+  }
+}
+@media screen and (max-width: 375px) {
+  .updates-container {
+    display: grid;
+    grid-template-columns: repeat(2, 170px);
+    grid-template-rows: repeat(2, auto);
+    width: 100%;
+    gap: 2px;
+  }
+  .total-card {
+    grid-column: 1 / span 2;
+  }
+  body {
+    margin: 0;
+  }
+  .completed-card,
+  .pending-card {
+    width: 120px;
+    height: 71px;
+  }
+  .tasks-body {
+    grid-template-columns: 336px;
+    grid-template-rows: auto;
+  }
+  .tasks-head {
+    width: 90%;
+  }
+  .modal {
+    bottom: 0;
+    position: fixed;
+  }
+  
+}
