@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+}
+:root {
+  --bg-color: #f2ede6;
+  --bg-color-2: #ffffff;
+  --bg-color-4: #ebe6de;
+  --border-color: #0f0f141f;
+  --border-color-2: #0f0f140f;
+  --bg-color-3: #1a1a1a;
+  --low-priority-border: #a4f4cf;
+  --low-priority-bg: #ecfdf5;
+  --low-priority-text: #007a55;
+  --low-priority-dot: #00bc7d;
+  --medium-priority-border: #FEE685;
+  --medium-priority-bg: #FFFBEB;
+  --medium-priority-text: #BB4D00;
+  --medium-priority-dot: #FE9A00;
+  --high-priority-border: #ffccd3;
+  --high-priority-bg: #fff1f2;
+  --high-priority-text: #c70036;
+  --high-priority-dot: #ff2056;
+  --text-color-1: #7a7060;
+  --text-color-2: #e17100;
+  --error-color: #e55c5c;
+}
