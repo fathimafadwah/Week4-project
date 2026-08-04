@@ -7,13 +7,15 @@ import {
   test,
   expect,
 } from "@jest/globals";
-import { fetchData } from "./router.js";
-jest.unstable_mockModule("@utils/dom.js", () => ({
+import { fetchData, createRouter } from "./router.js";
+import { getCurrentPath } from "@utils/dom.js";
+jest.mock("@utils/dom.js", () => ({
   getCurrentPath: jest.fn(),
 }));
 
-const { createRouter } = await import("./router.js");
-const { getCurrentPath } = await import("./utils/dom.js");
+const mockedGetCurrentPath = getCurrentPath as jest.MockedFunction<
+  typeof getCurrentPath
+>;
 
 type MockComponent = (params: Record<string, string>) => HTMLElement;
 
@@ -61,7 +63,7 @@ describe("Router Tests", () => {
 
     const result = await fetchData<UserProfile>("/api/user/42");
     expect(fetchSpy).toHaveBeenCalledWith("/api/user/42");
-    expect(result.status).toBe(200); 
+    expect(result.status).toBe(200);
     expect(result.data).toEqual(mockUser);
 
     const verifiedId: number = result.data.id;
