@@ -1,3 +1,4 @@
+/** @jest-environment jsdom */
 import {
   jest,
   describe,
