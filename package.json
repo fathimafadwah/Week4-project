@@ -1,14 +1,24 @@
 {
   "scripts": {
-    "test": "jest --env=jsdom"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
   },
   "devDependencies": {
-    "@babel/core": "^8.0.1",
-    "@babel/preset-env": "^8.0.2",
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.1.2",
     "babel-jest": "^30.4.1",
-    "jest": "^30.4.2"
+    "eslint": "^10.8.0",
+    "globals": "^17.9.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.12",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.65.0"
   },
   "dependencies": {
-    "jest-environment-jsdom": "^30.4.1"
-  }
+    "jest-environment-jsdom": "^30.4.1",
+    "jiti": "^2.7.0"
+  },
+  "type": "module"
 }

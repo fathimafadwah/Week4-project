@@ -1,8 +1,37 @@
-import { capitalize, formatDate, getCurrentPath } from "../utils/dom.js";
+import { capitalize, formatDate, getCurrentPath } from "@utils/dom.js";
 
-export function createTaskDetail({ store, router }) {
+type Task = {
+  id: string;
+  name: string;
+  priority: string;
+  assignee: string;
+  dueDate: string;
+  status: string;
+};
+
+type Store = {
+  getState: () => { tasks: Task[] };
+  subscribe: (listener: () => void, selector: (state: { tasks: Task[] }) => Task[]) => void;
+};
+
+type Router = {
+  navigate: (path: string) => void;
+};
+
+export function createTaskDetail({
+  store,
+  router,
+}: {
+  store: Store;
+  router: Router;
+}) {
   const mainContainerEl = document.querySelector(".main-container");
-  let currentId = null;
+
+  if (!mainContainerEl) {
+    throw new Error("Main container element not found.");
+  }
+
+  let currentId: string | null = null;
 
   const el = document.createElement("div");
   el.className = "detail-view";
@@ -17,7 +46,7 @@ export function createTaskDetail({ store, router }) {
     el.style.display = "none";
   }
 
-  function render({ id }) {
+  function render({ id }: { id: string }) {
     currentId = id;
     show();
 
@@ -43,9 +72,12 @@ export function createTaskDetail({ store, router }) {
       `;
     }
 
-    el.querySelector("#back-home").addEventListener("click", () => {
-      router.navigate("/home");
-    });
+    const backHomeButton = el.querySelector("#back-home");
+    if (backHomeButton) {
+      backHomeButton.addEventListener("click", () => {
+        router.navigate("/home");
+      });
+    }
   }
 
   store.subscribe(

@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager</title>
     <link rel="stylesheet" href="/Week4-project/css/main.css" />
-    <script type="module" src="/Week4-project//src/main.js" defer></script>
-    
+    <script type="module" src="/Week4-project//dist/main.js" defer></script>
   </head>
   <body>
+    <script type="importmap">
+      {
+        "imports": {
+          "@components/": "./dist/components/",
+          "@utils/": "./dist/utils/"
+        }
+      }
+    </script>
     <header>
       <div class="head-text">
         <div class="empty-div"></div>
@@ -78,7 +85,6 @@
               <option value="high">High</option>
             </select>
             <span id="priority-error" class="error-message"></span>
-
           </div>
 
           <div class="form-item">
