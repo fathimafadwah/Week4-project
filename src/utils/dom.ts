@@ -1,16 +1,25 @@
-export function capitalize(str) {
+export function capitalize(str: string): string {
   if (!str) return "";
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-export function formatDate(isoDate) {
-  const d = new Date(isoDate);
+interface DateFormatOptions extends Intl.DateTimeFormatOptions {
+  day: "2-digit";
+  month: "short";
+  year: "numeric";
+}
+
+export function formatDate(isoDate: string): string {
+  const d: Date = new Date(isoDate);
   if (Number.isNaN(d.getTime())) return isoDate;
-  return d.toLocaleDateString("en-GB", {
+
+  const options: DateFormatOptions = {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  });
+  };
+
+  return d.toLocaleDateString("en-GB", options);
 }
 
 export function generateId() {

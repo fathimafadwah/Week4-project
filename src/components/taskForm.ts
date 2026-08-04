@@ -1,21 +1,29 @@
-import { generateId } from "../utils/dom.js";
+import { generateId } from "@utils/dom.js";
 
-export function createTaskForm({ store, router }) {
-  const modalEl = document.getElementById("modal");
-  const openModalBtn = document.querySelector("#open-modal .add-btn");
-  const closeModalBtn = document.getElementById("modal-close");
-  const formEl = document.querySelector(".modal-form");
-  const addTaskBtn = document.querySelector("#add-task button");
+export function createTaskForm({
+  store,
+  router,
+}: {
+  store: { dispatch: (action: { type: string; payload?: unknown }) => void };
+  router: { navigate: (path: string) => void };
+}) {
+  const modalEl = document.getElementById("modal") as HTMLElement;
+  const openModalBtn = document.querySelector(
+    "#open-modal .add-btn",
+  ) as HTMLButtonElement;
+  const closeModalBtn = document.getElementById("modal-close") as HTMLButtonElement;
+  const formEl = document.querySelector(".modal-form") as HTMLFormElement;
+  const addTaskBtn = document.querySelector("#add-task button") as HTMLButtonElement;
 
-  const taskNameInput = document.getElementById("task-name");
-  const priorityInput = document.getElementById("priority");
-  const assigneeInput = document.getElementById("assignee");
-  const dueDateInput = document.getElementById("due-date");
+  const taskNameInput = document.getElementById("task-name") as HTMLInputElement;
+  const priorityInput = document.getElementById("priority") as HTMLSelectElement;
+  const assigneeInput = document.getElementById("assignee") as HTMLInputElement;
+  const dueDateInput = document.getElementById("due-date") as HTMLInputElement;
 
-  const taskNameError = document.getElementById("task-name-error");
-  const priorityError = document.getElementById("priority-error");
-  const assigneeError = document.getElementById("assignee-error");
-  const dueDateError = document.getElementById("due-date-error");
+  const taskNameError = document.getElementById("task-name-error") as HTMLElement;
+  const priorityError = document.getElementById("priority-error") as HTMLElement;
+  const assigneeError = document.getElementById("assignee-error") as HTMLElement;
+  const dueDateError = document.getElementById("due-date-error") as HTMLElement;
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {

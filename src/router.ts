@@ -1,11 +1,33 @@
-import { getCurrentPath } from "./utils/dom.js";
+import { getCurrentPath } from "@utils/dom.js";
 
+type Route = {
+  path: string;
+  regex: RegExp;
+  paramNames: string[];
+  component: (params: Record<string, string>) => HTMLElement;
+};
+
+export interface ApiResponse<T> {
+  data: T;
+  status: number;
+}
+export async function fetchData<T>(url: string): Promise<ApiResponse<T>> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP error!Status:${response.status}`);
+  }
+  const data = (await response.json()) as T;
+  return { data, status: response.status };
+}
 export function createRouter() {
-  const routes = [];
+  const routes: Route[] = [];
 
-  function register(path, component) {
-    const paramNames = [];
-    const pattern = path
+  function register(
+    path: string,
+    component: (params: Record<string, string>) => HTMLElement,
+  ) {
+    const paramNames: string[] = [];
+    const pattern: string = path
       .split("/")
       .filter(Boolean)
       .map((segment) => {
@@ -21,13 +43,14 @@ export function createRouter() {
     routes.push({ path, regex, paramNames, component });
   }
 
-  function match(pathname) {
+  function match(pathname: string) {
     for (const route of routes) {
       const result = route.regex.exec(pathname);
       if (result) {
-        const params = {};
+        const params: Record<string, string> = {};
         route.paramNames.forEach((name, i) => {
-          params[name] = decodeURIComponent(result[i + 1]);
+          const paramValue = result[i + 1] ?? "";
+          params[name] = decodeURIComponent(paramValue);
         });
         return { component: route.component, params };
       }
@@ -52,7 +75,8 @@ export function createRouter() {
     }
   }
 
-  function navigate(path, { replace = false } = {}) {
+  function navigate(path: string, options: { replace?: boolean } = {}): void {
+    const { replace = false } = options;
     if (getCurrentPath() === path) {
       render();
       return;
@@ -73,4 +97,3 @@ export function createRouter() {
 
   return { register, navigate, start };
 }
-
