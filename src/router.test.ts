@@ -1,4 +1,3 @@
-/** @jest-environment jsdom */
 import {
   jest,
   describe,
@@ -9,13 +8,10 @@ import {
 } from "@jest/globals";
 import { fetchData, createRouter } from "./router.js";
 import { getCurrentPath } from "@utils/dom.js";
+
 jest.mock("@utils/dom.js", () => ({
   getCurrentPath: jest.fn(),
 }));
-
-const mockedGetCurrentPath = getCurrentPath as jest.MockedFunction<
-  typeof getCurrentPath
->;
 
 type MockComponent = (params: Record<string, string>) => HTMLElement;
 
@@ -23,10 +19,10 @@ interface UserProfile {
   id: number;
   username: string;
 }
+
 describe("Router Tests", () => {
   let router: ReturnType<typeof createRouter>;
   let fetchSpy: jest.SpiedFunction<typeof fetch>;
-
   const mockedGetCurrentPath = getCurrentPath as jest.MockedFunction<
     typeof getCurrentPath
   >;
